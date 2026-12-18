@@ -1,5 +1,10 @@
 # Changes | تغییرات
 
+## Unreleased
+
+- Fixed the review example on Windows output streams using cp1252. The example now emits UTF-8 without requiring a Python startup flag. No detection rules changed.
+- Added regression checks for Persian output and for the order of the company, project label and mask in the right-to-left print source. See the [pilot observations](docs/BENCHMARK.md#windows-pilot).
+
 ## 0.11.0rc4 · Source preview · 2026-12-18
 
 سورس در سه بخش Core، Studio و Bench سامان‌دهی شد. برای اجرای آزمایشی ویندوز فایل `PersianDeID.cmd` را باز کنید. این نسخه شامل نصب‌کننده یا وزن مدل نیست.

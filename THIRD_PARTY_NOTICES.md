@@ -1,6 +1,6 @@
 # Third-party components
 
-The Apache-2.0 project license covers original PersianDeID work. Retain the separate notices below with redistributed components. These records describe the private RC4 source checkout. A future installer needs its own inventory including the interpreter and packaging runtime.
+The Apache-2.0 project license covers original PersianDeID work. Retain the separate notices below with redistributed components. These records describe the RC4 source checkout. A future installer needs its own inventory including the interpreter and packaging runtime.
 
 | Shipped component | Evidence in this tree |
 | --- | --- |

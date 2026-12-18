@@ -34,5 +34,4 @@ def measure(folder=here/'synthetic'):
            counts={k:scores[k] for k in ('tp','fp','fn','full','partial','missed','reviews')},types=types,
            precision_pct=pct(tp,tp+fp),recall_pct=pct(tp,tp+fn),f1_pct=pct(2*tp,2*tp+fp+fn))
     return output
-if __name__=='__main__':print(json.dumps(measure(),ensure_ascii=False,indent=2))
-
+if __name__=='__main__':print(json.dumps(measure(),ensure_ascii=False,indent=2,sort_keys=True))

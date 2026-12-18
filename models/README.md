@@ -9,4 +9,4 @@
 
 Each local model directory needs its config, tokenizer, weights and a `persiandeid_model_revision.json` file with keys `repo` and `revision` equal to the corresponding row. RC4 marker filenames remain readable. The marker is a provenance check, not a signature. Keep weights outside Git. The union mode needs both models. No model is downloaded by Studio.
 
-The optional [CPU dependency list](requirements-ner.txt) records an earlier environment. The private migration tests use model doubles. Real inference, dependencies and weights need independent validation before release. See [notices](../THIRD_PARTY_NOTICES.md).
+The optional [CPU dependency list](requirements-ner.txt) records an earlier environment. The migration tests use model doubles. Real inference, dependencies and weights need independent validation before release. See [notices](../THIRD_PARTY_NOTICES.md).

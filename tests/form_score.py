@@ -1,7 +1,7 @@
 """Paired, reproducible word and field checks on synthetic complaint forms.
 Run with --app path/to/another/checkout for a paired comparison on identical bytes.
 No private filings. Persian test forenames include examples from the fa_IR Faker
-documentation (see SOURCES.md). Fixtures are generated in memory.
+documentation (see docs/SOURCES.fa.md). Fixtures are generated in memory.
 """
 import argparse
 from collections import Counter

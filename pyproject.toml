@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "persiandeid"
+version = "0.11.0rc4+private.1"
+description = "Offline human review of identifiers in Persian legal documents"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Ali Ahmadi"}]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+dependencies = ["pypdf==6.21.4", "typing_extensions==4.16.0"]
+classifiers = ["Private :: Do Not Upload"]
+
+[project.scripts]
+persiandeid = "persiandeid.studio.launch:run"
+
+[tool.setuptools]
+include-package-data = false
+packages = ["persiandeid", "persiandeid.core", "persiandeid.studio", "persiandeid.bench"]
+
+[tool.setuptools.package-data]
+"persiandeid.studio" = ["studio.html", "studio.css", "studio.js", "spider.js", "demo.txt", "assets/*.ttf", "assets/noto.woff2", "assets/persiandeid.svg", "assets/*-OFL.txt", "assets/Noto-LICENSE.txt"]
+"persiandeid.core" = ["synthetic_demo.txt"]

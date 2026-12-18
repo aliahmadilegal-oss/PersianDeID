@@ -1,0 +1,7 @@
+PersianDeID
+Persian Legal Document De-identification Framework
+Copyright 2026 Ali Ahmadi
+
+The original project code is licensed under Apache-2.0.
+Bundled libraries, fonts and attribution notices retain their own terms.
+See THIRD_PARTY_NOTICES.md. No third-party model weights are included.

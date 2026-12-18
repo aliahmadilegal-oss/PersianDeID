@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+<g fill="none" stroke="#ff5648" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter">
+<path id="legs" d="M21 19 13 9 15 3M19 22 7 16 3 9M20 25 7 26 2 34M21 28 12 35 12 44"/>
+<path d="M27 19 35 9 33 3M29 22 41 16 45 9M28 25 41 26 46 34M27 28 36 35 36 44"/>
+</g><path fill="#ff5648" d="m24 12 5 8-2 4 3 5-6 10-6-10 3-5-2-4Z"/>
+</svg>

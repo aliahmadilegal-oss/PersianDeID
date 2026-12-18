@@ -1,0 +1,76 @@
+{
+  "compounds": {
+    "all_four_passed": 16,
+    "both_labeled_masks": 16,
+    "decisions_required": 64,
+    "forms": 16,
+    "independent_pairs": 16,
+    "org_exact_review": 16,
+    "person_occurrences": 32,
+    "person_review_and_masked": 32,
+    "project_exact_review": 16,
+    "title_preserved": 16,
+    "word_decisions_passed": 64,
+    "word_decisions_tested": 64
+  },
+  "forms": {
+    "auto_clean_forms": 38,
+    "auto_correct_words": 68,
+    "auto_covered_phrases": 60,
+    "auto_missed_words": 144,
+    "auto_readbacks": 16,
+    "forms": 66,
+    "negative_forms": 30,
+    "target_phrases": 176,
+    "target_words": 212,
+    "with_review_clean_forms": 66,
+    "with_review_correct_words": 212,
+    "with_review_covered_phrases": 176,
+    "with_review_readbacks": 36
+  },
+  "kinship": {
+    "context_unchanged": 48,
+    "control_documents": 36,
+    "controls_with_person_false_positive": 0,
+    "exact_masked_line": 48,
+    "exact_parent_auto": 48,
+    "exact_parent_with_review": 48,
+    "exact_party_auto": 48,
+    "exact_party_with_review": 48,
+    "forms": 48,
+    "separate_spans": 48,
+    "word_readback": 48
+  },
+  "words": {
+    "accept_all_text_reviews": {
+      "negative_samples": 10,
+      "of_which_partial": 0,
+      "other_words": 406,
+      "other_words_touched": 0,
+      "perfect_word_samples": 40,
+      "review_spans": 13,
+      "samples": 40,
+      "target_words": 156,
+      "target_words_not_fully_removed": 0,
+      "whole_target_words_removed": 156,
+      "word_precision_pct": 100.0,
+      "word_readbacks": 30,
+      "word_recall_pct": 100.0
+    },
+    "automatic_only": {
+      "negative_samples": 10,
+      "of_which_partial": 0,
+      "other_words": 406,
+      "other_words_touched": 0,
+      "perfect_word_samples": 28,
+      "review_spans": 13,
+      "samples": 40,
+      "target_words": 156,
+      "target_words_not_fully_removed": 28,
+      "whole_target_words_removed": 128,
+      "word_precision_pct": 100.0,
+      "word_readbacks": 26,
+      "word_recall_pct": 82.05
+    }
+  }
+}

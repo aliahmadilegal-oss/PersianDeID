@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="persiandeid-session" content="__TOKEN__">
+<title>PersianDeID Studio 0.11.0 RC4</title>
+<link rel="icon" href="/persiandeid.svg"><link rel="stylesheet" href="/studio.css">
+<script defer src="/spider.js"></script><script defer src="/studio.js"></script>
+</head>
+<body spellcheck="false">
+<svg id="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="file" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h5"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="clipboard" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 12h6M9 16h4"/><rect x="8" y="2" width="8" height="5" rx="1.5"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h3m6 0h9M3 18h9m6 0h3"/><circle cx="9" cy="6" r="3"/><circle cx="15" cy="18" r="3"/></symbol>
+<symbol id="view" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="hide" viewBox="0 0 24 24"><path d="m3 3 18 18M9 5q8-2 13 7l-3 4m-3 2C11 21 5 18 2 12l3-4m4 2a4 4 0 0 0 5 5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="sub" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="activity" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="m3 6 2 2 3-4m-5 9 2 2 3-4m4-5h9m-9 7h9m-9 7h9M3 20h5"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M3.5 5 12 2l8.5 3v6q0 7-8.5 11Q3.5 18 3.5 11zM8 12l3 3 5-6"/></symbol>
+<symbol id="focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></symbol>
+<symbol id="contact" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M14 10h5m-5 4h3M5 16q3-5 6 0"/><circle cx="8" cy="10" r="2"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22Q4 15 4 10a8 8 0 1 1 16 0q0 5-8 12Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="email" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21q0-7 8-7t8 7"/></symbol>
+<symbol id="bank" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 15h4"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4M1 12h22"/></symbol>
+<symbol id="done" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></symbol>
+<symbol id="docWord" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8zM14 2v6h6M7.5 11 10 18l2-5 2 5 2.5-7"/></symbol>
+<symbol id="docPdf" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8zM14 2v6h6"/><path d="M10.8 9.2c-.3-2.2 2-2.4 1.6.1-.6 3.4-2.9 10.1-4.9 9.3-2.6-1.6 6.7-5.3 9-3.9 2.3 1.8-3.5 2.8-5.7-5.5Z" stroke-width="1.35"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12H3m7 7-7-7 7-7"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M4 4v7h7M4 11C8 2 21 6 21 14v6"/></symbol>
+<symbol id="warning" viewBox="0 0 24 24"><path d="m12 2 10 19H2ZM12 9v5m0 3v.2"/></symbol>
+</defs></svg>
+<header>
+  <div class="brand"><img src="/persiandeid.svg" alt=""><b>PersianDeID</b><span>STUDIO</span></div>
+  <div class="top-actions">
+    <button id="settings" class="icon" title="تنظیمات و راهنما" aria-label="تنظیمات"><svg><use href="#tune"/></svg></button>
+    <span class="divider"></span>
+    <button id="historyBtn" aria-haspopup="dialog"><svg><use href="#file"/></svg>تاریخچه <b id="fileNumber">۰</b></button>
+    <button id="fieldBtn" aria-haspopup="dialog" disabled><svg><use href="#list"/></svg>انتخاب فیلدها<b id="fieldCount"></b></button>
+    <button id="pasteBtn"><svg><use href="#clipboard"/></svg>ورود متن</button>
+    <button id="openBtn" class="primary"><svg><use href="#open"/></svg>افزودن فایل‌ها</button>
+    <input type="file" multiple id="picker" accept=".txt,.docx,.pdf" hidden>
+  </div>
+</header>
+<main>
+  <section id="work">
+    <div class="bar">
+      <div class="filename"><svg><use href="#file"/></svg><bdi id="filename"></bdi></div>
+      <div class="row tools">
+        <button class="icon" id="smaller" title="کوچک‌تر کردن متن" aria-label="متن کوچک‌تر"><svg><use href="#sub"/></svg></button>
+        <span id="zoom" dir="ltr">100%</span>
+        <button class="icon" id="bigger" title="بزرگ‌تر کردن متن" aria-label="متن بزرگ‌تر"><svg><use href="#add"/></svg></button>
+        <span class="divider"></span>
+        <button class="icon" id="privacy" aria-label="پوشاندن مقادیر"><svg><use href="#view"/></svg></button>
+        <button class="icon" id="full" title="تمام‌صفحه" aria-label="تمام‌صفحه"><svg><use href="#expand"/></svg></button>
+        <button class="icon" id="clear" title="بستن سند فعلی و حذف از تاریخچه" aria-label="بستن سند"><svg><use href="#x"/></svg></button>
+      </div>
+    </div>
+    <div id="notice" hidden dir="rtl"></div>
+    <div id="stage">
+      <div id="reader"><article id="doc" dir="rtl" translate="no"></article></div>
+      <canvas id="spider" aria-hidden="true"></canvas>
+      <div id="empty" class="center" dir="rtl"><svg><use href="#file"/></svg><strong>یک یا چند سند را اینجا رها کنید</strong><span>فایل متنی، Word یا PDF متنی تا ۲۰ مگابایت</span><button class="primary" id="browse">انتخاب فایل‌ها</button></div>
+      <div id="ready" class="center" hidden dir="rtl"><svg><use href="#file"/></svg><strong id="readyTitle"></strong><span id="readyInfo"></span></div>
+    </div>
+    <div id="queueLine" dir="rtl" hidden><span id="allPercent"></span><button id="runAll">پردازش صف</button></div>
+    <div class="track" id="progressTrack" role="progressbar" aria-label="پیشرفت بررسی سند" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="barFill"></div></div>
+    <div class="controls">
+      <button id="startBtn" class="primary" dir="rtl" disabled><svg><use href="#scan"/></svg><span>شروع</span></button>
+      <button id="fieldSummary" dir="rtl" class="quiet" aria-haspopup="dialog" disabled></button>
+      <div class="progress"><span id="percent">0%</span><span id="phase" dir="rtl" role="status">آماده</span></div>
+    </div>
+  </section>
+  <aside dir="rtl">
+    <div class="bar">
+      <h2><svg><use href="#activity"/></svg>یافته‌های سند</h2>
+      <div id="live" class="still" dir="ltr"><i></i><span>IDLE</span></div>
+    </div>
+    <nav id="tabs"><button data-tab="REMOVE" class="active">حذف‌شده<b>۰</b></button><button data-tab="REVIEW">نیاز به بررسی<b>۰</b></button><button data-tab="KEEP">حفظ‌شده<b>۰</b></button></nav>
+    <div id="feed" translate="no"></div>
+    <div id="emptyFeed" class="center"><svg><use href="#scan"/></svg><span id="emptyLabel"></span></div>
+    <div class="aside-foot" role="group" aria-label="بازبینی و دریافت سند">
+      <button id="output" aria-haspopup="dialog" disabled><svg aria-hidden="true"><use href="#shield"/></svg><span>بازبینی و خروجی</span></button>
+      <button id="quickPdf" class="format pdfColor" dir="ltr" title="خروجی PDF" aria-label="خروجی PDF" aria-haspopup="dialog" disabled><svg aria-hidden="true"><use href="#docPdf"/></svg>PDF</button>
+      <button id="quickWord" class="format wordColor" dir="ltr" title="خروجی Word" aria-label="خروجی Word" aria-haspopup="dialog" disabled><svg aria-hidden="true"><use href="#docWord"/></svg>Word</button>
+    </div>
+  </aside>
+</main>
+<footer>
+  <div class="row"><i></i><span>LOCAL</span><em>/</em><span>V0.11.0 RC4</span></div>
+  <div id="hint" dir="rtl">برای حذف دستی، بخشی از متن را انتخاب کنید.</div>
+  <div class="row" dir="rtl"><svg><use href="#shield"/></svg><span>پردازش روی دستگاه</span><em>·</em><button id="engine" class="quiet" aria-label="وضعیت موتورهای تشخیص" title="وضعیت موتورهای تشخیص">قواعد محلی</button></div>
+</footer>
+<div id="manual" hidden dir="rtl" role="group" aria-label="حذف انتخاب دستی">
+ <button id="manualOne"><svg><use href="#add"/></svg>حذف این مورد</button>
+ <button id="manualMore">حذف و بررسی تکرارها</button>
+</div>
+<div id="drop" hidden dir="rtl"><strong>سند را رها کنید</strong>TXT · DOCX · PDF</div>
+<div id="busy" hidden dir="rtl"><span></span><strong id="busyText"></strong></div>
+<div id="toast" role="status" dir="rtl" hidden></div>
+<dialog id="library" dir="rtl">
+ <div class="dialogTitle"><h2>تاریخچه و صف پردازش</h2><button class="icon close" aria-label="بازگشت"><svg><use href="#x"/></svg></button></div>
+ <p id="fileSummary"></p><div id="fileList"></div>
+ <p>برای بازبینی یا گرفتن خروجی، روی سند بزنید. فیلدهای فعلی برای فایل‌های در صف به کار می‌روند، مگر اینکه برای یک فایل جداگانه تنظیم شده باشند.</p>
+ <p>تا ۲۰ فایل با مجموع ۱۰۰ مگابایت. تاریخچه با بستن پنجره پاک می‌شود.</p>
+ <div class="end"><button id="eraseAll" class="quiet">پاک کردن همه</button><button id="moreFiles">افزودن فایل</button><button class="primary" id="allBtn">پردازش صف</button></div>
+</dialog>
+<dialog id="txtDialog" dir="rtl">
+  <div class="dialogTitle"><h2>ورود متن</h2><button class="icon close" aria-label="بستن"><svg><use href="#x"/></svg></button></div>
+  <p id="replaceNote" hidden>متن تازه به عنوان یک سند جداگانه به تاریخچه اضافه می‌شود.</p>
+  <textarea id="input" dir="auto" placeholder="متن حقوقی را اینجا بچسبانید…" spellcheck="false" autocomplete="off"></textarea>
+  <div class="end"><button id="submit" class="primary"><svg><use href="#scan"/></svg>ورود متن</button></div>
+</dialog>
+<dialog id="fieldsDialog" dir="rtl" aria-labelledby="fieldTitle">
+  <div class="dialogTitle"><h2 id="fieldTitle"><svg><use href="#list"/></svg>انتخاب فیلدهای حذف</h2><button class="icon close" aria-label="بستن"><svg><use href="#x"/></svg></button></div>
+  <div class="fieldToolbar">
+    <select id="preset" aria-label="انتخاب سریع">
+      <option value="phone">فقط شماره تماس</option><option value="id">شماره‌ها و کدها</option>
+      <option value="words">نام‌ها و نشانی‌ها</option><option value="all">همهٔ فیلدها</option><option value="digits">همهٔ اعداد با حفظ ارجاعات</option>
+      <option value="smart">پیشنهاد خودکار</option><option value="none">هیچ‌کدام</option>
+      <option value="custom" disabled>انتخاب دلخواه</option>
+    </select>
+    <input type="search" id="query" placeholder="جست‌وجوی فیلد…" aria-label="جست‌وجوی فیلد" autocomplete="off">
+    <button id="resetFields" class="quiet">پاک کردن انتخاب‌ها</button>
+  </div>
+  <div id="fieldRows"></div>
+  <p id="selectionNote" role="status"></p>
+  <div class="end"><span id="chosenCount"></span><button class="close">انصراف</button><button id="applyFields" class="primary"><svg><use href="#done"/></svg>تأیید فیلدها</button></div>
+</dialog>
+<dialog id="diagnostics" dir="rtl">
+  <div class="dialogTitle"><h2><svg><use href="#activity"/></svg>وضعیت موتورهای تشخیص</h2><button class="icon close" aria-label="بستن"><svg><use href="#x"/></svg></button></div>
+  <div id="runtimeInfo"></div><p id="diagStatus"></p><div id="engineRows"></div>
+  <p id="diagNote"></p><div class="end"><button class="primary close">بازگشت</button></div>
+</dialog>
+<dialog id="options" dir="rtl">
+  <div class="dialogTitle"><h2>تنظیمات و راهنما</h2><button class="icon close" aria-label="بستن"><svg><use href="#x"/></svg></button></div>
+  <label for="mode">موتور تشخیص برای شروع بعدی</label>
+  <select id="mode"><option value="no-ai">قواعد محلی</option><option value="peyma" disabled>قواعد و مدل پیکرهٔ پِیما</option><option value="union" disabled>قواعد و هر دو مدل محلی</option></select>
+  <p id="modelNote"></p><button id="inspectEngines">وضعیت موتورهای تشخیص</button>
+  <label class="check"><input type="checkbox" id="motion" checked>نمایش انیمیشن هنگام حذف</label>
+  <label for="effect">سبک حذف</label>
+  <select id="effect"><option value="laser" selected>اسکن لیزری</option><option value="spider">عنکبوت</option><option value="specter">شبح</option><option value="drone">پهپاد</option></select>
+  <hr><p>سند یا متن را وارد کنید، فیلدهای مدنظر را انتخاب کنید و «شروع» را بزنید. میان‌بر انتخاب فایل Ctrl+O است.</p>
+  <p>در حالت پوشیده، مقادیر شناسایی‌شده با نقطه نمایش داده می‌شوند. ارجاعات عمومی و شمارهٔ ردیف نمایش داده می‌شوند. بقیهٔ متن ممکن است اطلاعات خصوصی داشته باشد. چشم در آغاز باز است. با کلیک روی آن مقادیر را بپوشانید.</p>
+  <p>بعد از بررسی، برای تغییر تصمیم روی هر یافته بزنید. برای حذف دستی، یک عبارت بدون علامت را در یک سطر انتخاب کنید. با «حذف و بررسی تکرارها»، فقط همان عبارت برای حذف انتخاب می‌شود. تطبیق‌های دیگر را در بازبینی تأیید یا رد کنید.</p>
+  <div class="end"><button class="primary close">تمام</button></div>
+</dialog>
+<dialog id="result" dir="rtl" aria-labelledby="resultTitle">
+  <div class="dialogTitle"><h2 id="resultTitle">بازبینی و خروجی</h2><button class="icon close" aria-label="بازگشت به سند"><svg><use href="#x"/></svg></button></div>
+  <div class="resultBody">
+    <div id="reviewNotes" tabindex="0" aria-label="نتیجهٔ بازبینی و هشدارها">
+      <div class="reviewSummary"><span id="stats"></span><span class="maskLabel">جایگزین <bdi id="maskSample" dir="rtl"></bdi></span></div>
+      <p id="verifyNote"></p><p id="resultInfo"></p>
+    </div>
+    <button type="button" id="nextRisk" hidden>بررسی مورد بعدی</button>
+    <pre id="draft" tabindex="0" aria-label="پیش‌نویس اصلاح‌شده" translate="no"></pre>
+  </div>
+  <div id="exportDock">
+    <div id="exportMessage" role="status" hidden></div>
+    <button id="printBackup" hidden>چاپ متن و ذخیره به صورت PDF</button>
+    <label class="check"><input type="checkbox" id="ack">می‌دانم که این پیش‌نویس خصوصی است و قبل از انتشار باید متن را بررسی کنم.</label>
+    <div class="exportActions" role="group" aria-label="ذخیرهٔ خروجی">
+      <button id="pdf" class="format pdfColor" aria-label="ذخیره PDF" disabled><svg aria-hidden="true"><use href="#docPdf"/></svg><span>ذخیره</span><bdi dir="ltr">PDF</bdi></button>
+      <button id="word" class="format wordColor" aria-label="ذخیره Word" disabled><svg aria-hidden="true"><use href="#docWord"/></svg><span>ذخیره</span><bdi dir="ltr">Word</bdi></button>
+      <button id="save" aria-label="ذخیره TXT" disabled><svg aria-hidden="true"><use href="#down"/></svg><span>متن</span><bdi dir="ltr">TXT</bdi></button>
+      <button id="json" aria-label="گزارش آماری JSON" disabled><svg aria-hidden="true"><use href="#activity"/></svg><span>گزارش</span><bdi dir="ltr">JSON</bdi></button>
+    </div>
+  </div>
+</dialog>
+<dialog id="confirm" dir="rtl">
+  <div class="dialogTitle"><h2 id="askTitle"></h2></div><p id="ask"></p>
+  <div class="end"><button id="cancel">انصراف</button><button id="yes" class="primary">ادامه</button></div>
+</dialog>
+</body></html>

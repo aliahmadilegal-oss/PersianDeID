@@ -14,7 +14,9 @@ SENSITIVE = re.compile(
 ROOT_FILES = {".gitignore", ".gitattributes", "pyproject.toml", "CITATION.cff", "NOTICE", "LICENSE",
               "PersianDeID.cmd", "PersianDeID_Evaluate.cmd", "PersianDeID_Check_Form.cmd",
               "PersianDeID_Check_Kinship.cmd", "PersianDeID_Word_Score.cmd",
-              "tools/approved.sha256", "models/requirements-ner.txt"}
+              "installer/START.md", "installer/README.md", "installer/build.py",
+              "installer/launcher.c", "installer/setup.nsi", "installer/version.rc",
+              "installer/test-windows.ps1", ".github/workflows/windows-package.yml", "tools/approved.sha256", "models/requirements-ner.txt"}
 CODE = re.compile(r"(?:persiandeid/(?:core/|bench/|studio/)?\w+\.py|"
                   r"persiandeid/studio/(?:studio\.(?:html|css|js)|spider\.js)|"
                   r"tests/\w+\.(?:py|cjs)|tools/\w+\.py|examples/\w+\.py|"

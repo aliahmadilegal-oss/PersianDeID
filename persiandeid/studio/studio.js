@@ -18,7 +18,7 @@ const tabs=['REMOVE','REVIEW','KEEP'];
 let state=null, choices={}, extras=[], ordered=[], counts={}, activeTab='REMOVE', selected=null;
 let marks=new Map(), hidden=false,busy=false,manualSpan=null,result=null,raf=0;
 let zoom=100,toastTimer,initialSize=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--size'));
-let config=null,filter=new Set(['phone']),auto=false;
+let config=null,filter=new Set(),auto=false,sessionOptions=null;
 const fieldRows=new Map();
 $('motion').checked=true;
 walker.style=$('effect').value='laser';
@@ -158,12 +158,13 @@ $('applyFields').onclick=async()=>{
   finally{busy=false;toolbar()}
  }
  if(sourceFile)sourceFile.custom=true;
- filter=new Set(tentative);auto=suggested;
+ filter=new Set(tentative);auto=suggested;sessionOptions=options();
  if(state)resetUI(sourceFile,hidden);
  else toolbar();
 };
 function summary(){
  if(auto)return 'پیشنهاد خودکار';
+ if(config&&filter.size===config.presets.all.length&&config.presets.all.every(k=>filter.has(k)))return 'همهٔ فیلدها';
  if(filter.size===1)return filter.has('phone')?'فقط شماره تماس':names[[...filter][0]];
  return fa(filter.size)+' فیلد انتخاب شده';
 }
@@ -513,6 +514,9 @@ function stash(){
 }
 function activate(file){
  const snap=file?.saved;
+ // A previously opened document keeps its own choices. New files inherit the
+ // last applied selection, even after the reviewer revisits an older file.
+ if(!snap&&sessionOptions){filter=new Set(sessionOptions.fields);auto=sessionOptions.auto}
  resetUI(file||null,hidden);
  if(snap){
   ({state,choices,extras,ended,activeTab,auto}=snap);filter=new Set(snap.filter);
@@ -981,6 +985,8 @@ async function init(){
  resetUI();
  try{
   config=await api('config');
+  filter=new Set(config.presets.all);
+  sessionOptions=options();
   for(let opt of $('mode').options)opt.disabled=!config.modes.includes(opt.value);
   $('modelNote').textContent=config.modes.length===1?'قواعد و تشخیص ساختار فعال‌اند. مدل زبانی در این محیط آماده نیست.':'مدل‌های محلی قابل انتخاب‌اند. وضعیت اجرای واقعی پس از شروع نمایش داده می‌شود.';
   buildFields();toolbar();

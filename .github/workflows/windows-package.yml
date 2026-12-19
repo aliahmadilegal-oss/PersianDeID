@@ -1,0 +1,52 @@
+name: Windows package
+on:
+  workflow_dispatch:
+  push:
+    branches: [installer-rc5]
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check public inputs and the Studio workflow
+        run: |
+          python3 -B tools/check_index.py
+          python3 -B -E -S -m unittest discover -s tests
+          node tests/test_flow.cjs
+          node tests/test_walker.cjs
+      - name: Build from a verified embeddable distribution
+        run: |
+          curl -fsSL --retry 3 https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip -o runtime.zip
+          docker run --rm -v "$PWD:/src" -w /src debian:trixie-slim sh -ec '
+            apt-get update
+            apt-get install -y --no-install-recommends python3 nsis nsis-common gcc-mingw-w64-x86-64-posix mingw-w64-x86-64-dev 7zip
+            python3 -B installer/build.py runtime.zip'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: studio-windows-x64-candidate
+          path: dist/windows/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  windows:
+    needs: package
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: studio-windows-x64-candidate
+          path: dist/windows
+      - name: Check packaged Python and Windows integration
+        shell: pwsh
+        run: ./installer/test-windows.ps1 -CleanMachine -ExportPdf

@@ -1,6 +1,6 @@
 # Third-party components
 
-The Apache-2.0 project license covers original PersianDeID work. Retain the separate notices below with redistributed components. These records describe the RC4 source checkout. A future installer needs its own inventory including the interpreter and packaging runtime.
+The Apache-2.0 project license covers original PersianDeID work. Retain the separate notices below with redistributed components. The source checkout and the Windows package have separate inventories below.
 
 | Shipped component | Evidence in this tree |
 | --- | --- |
@@ -11,6 +11,10 @@ The Apache-2.0 project license covers original PersianDeID work. Retain the sepa
 | Space Grotesk Bold | [SIL OFL 1.1](persiandeid/studio/assets/SpaceGrotesk-OFL.txt) |
 
 The source checkout keeps pre-existing third-party files byte-for-byte. The development wheel uses declared Python dependencies instead of copying vendor. See [fixture provenance](docs/SOURCES.fa.md). No Titr font, browser, LibreOffice, Python interpreter, test-only python-docx, PyTorch, Transformers, model weights, or training datasets are distributed here.
+
+## Windows x64 package
+
+The setup and portable packages additionally include the [official CPython 3.14.11 embeddable distribution](https://www.python.org/downloads/release/python-31411/). See `runtime/LICENSE.txt` for the Python license, Microsoft redistributable terms and bundled third-party notices. The build adjusts the isolated import path, omits the original catalog and may repackage the standard library archive without changing individual files. It does not patch interpreter binaries. The application launcher is compiled from this project’s C source with MinGW-w64. Setup uses NSIS 3.11 and its LZMA decompressor. See `NSIS-NOTICES.txt` in the package for attribution and full terms from the Debian NSIS distribution. No installer, runtime or model is downloaded at application startup.
 
 ## Optional local inference
 

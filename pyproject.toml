@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "persiandeid"
-version = "0.11.0rc4"
+version = "0.11.0rc5"
 description = "Offline human review of identifiers in Persian legal documents"
 readme = "README.md"
 requires-python = ">=3.10"

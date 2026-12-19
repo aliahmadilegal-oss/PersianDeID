@@ -82,3 +82,4 @@ models/*
 !tests/synthetic/synthetic_ner_extended.json
 !tests/expected.json
 !requirements.txt
+!.github/workflows/windows-package.yml

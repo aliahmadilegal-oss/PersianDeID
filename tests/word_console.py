@@ -24,8 +24,8 @@ def main():
     r=result['automatic_only']
     print('Examples',r['samples'],'  Target words',r['target_words'],' Other words',r['other_words'])
     print('                       Correct  Missed    Extra   Reviews')
-    display('0.11.0 RC4 auto',r)
-    display('RC4 accept reviews',result['accept_all_text_reviews'])
+    display('0.11.0 RC5 auto',r)
+    display('RC5 accept reviews',result['accept_all_text_reviews'])
     print('Extra = non-target words touched. Reviews = proposed spans.')
     print('Accept reviews is a simulation. Check all proposed spans individually.')
 if __name__=='__main__':

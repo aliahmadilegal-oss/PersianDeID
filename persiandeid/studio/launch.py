@@ -21,7 +21,12 @@ def run():
         if os.name!='nt':
             raise
         import ctypes
-        ctypes.windll.user32.MessageBoxW(None, 'برنامه باز نشد. بررسی کنید که فایل فشرده کاملاً استخراج شده، پایتون ۳٫۱۰ یا بالاتر و مرورگر Edge یا Chrome در دسترس باشند.', 'PersianDeID Studio', 16)
+        if (directory/'runtime/pythonw.exe').is_file():
+            message='برنامه باز نشد. دسترسی به Edge یا Chrome و کامل بودن پوشهٔ برنامه را بررسی کنید. در صورت نیاز برنامه را دوباره نصب کنید.'
+        else:
+            message='برنامه باز نشد. بررسی کنید که فایل فشرده کاملاً استخراج شده، پایتون ۳٫۱۰ یا بالاتر و مرورگر Edge یا Chrome در دسترس باشند.'
+        ctypes.windll.user32.MessageBoxW(None, message, 'PersianDeID Studio', 16)
+        raise SystemExit(1) from None
 
 
 if __name__=='__main__':

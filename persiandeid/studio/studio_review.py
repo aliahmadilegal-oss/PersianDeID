@@ -27,7 +27,7 @@ def configuration():
 
 
 def checked_fields(options):
-    items=options.get('fields',['phone'])
+    items=options.get('fields',sorted(PRESETS['all']))
     if not isinstance(items,list) or len(items)>len(OPTIONS) or any(type(k)!=str or k not in OPTIONS for k in items):
         raise ValueError('Invalid category')
     return set(items)
@@ -111,7 +111,8 @@ class StudioReview:
             elif not auto and h.field not in selected and not (NUMBERS in selected and info and info.review and any(c.isdigit() for c in self.text[h.a:h.b])):
                 choice='KEEP';reason='unselected'
             elif info and info.review:choice='REVIEW'
-            elif h.field in ('date','amount') and (auto or selected.issuperset(FIELDS)):
+            elif h.field in ('date','amount') and (auto or selected-{'date','amount',NUMBERS}):
+                # Narrowing a broad selection must not silently approve sensitive amounts/dates.
                 choice='REVIEW';reason='risk'
             else:choice='REMOVE'
             rows.append(self.row(h,choice,reason))
@@ -245,7 +246,7 @@ class StudioReview:
         marks=merge_marks(marks,repeat_marks)
         risk=[k for k in ('address','date','amount','property','person','org','project','plate') if after[k]]
         warns=sorted({v.split(':')[0] for v in self.warnings})
-        report=dict(version='PersianDeID Studio 0.11.0 RC4',input=self.ext[1:],mode=self.mode,fields=sorted(self.selected),
+        report=dict(version='PersianDeID Studio 0.11.0 RC5',input=self.ext[1:],mode=self.mode,fields=sorted(self.selected),
             automatic=self.auto,removed=dict(Counter(h.field for h in active)),removed_count=len(active),
             kept_exceptions=overrides,retained_section_count=len(retained),repeated_values=repeat,remaining_selected=left,remaining_fields=dict(after),
             source_warning_count=len(self.warnings),warnings=warns,marked=mode!='blank',replacement=mode,

@@ -18,7 +18,7 @@ from persiandeid.core.identity_sections import heading, parse_person, BULLET, FO
 from persiandeid.core.context08 import pretty, label
 from collections import defaultdict
 
-VER='0.11.0 RC4'
+VER='0.11.0 RC5'
 def read_docx(path):
     if path.suffix.casefold()!='.docx' or not path.is_file():raise ValueError()
     with path.open('rb') as f:raw=f.read(MAX_FILE+1)

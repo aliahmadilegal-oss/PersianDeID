@@ -8,6 +8,8 @@
 | Review | The page and server keep per-document session state in memory. Closing one document and clearing all history have different effects. Hiding a value only changes its display. |
 | Output | Downloaded files stay where the user or browser saves them. A draft can still contain sensitive information. Reports may reveal field counts and document characteristics. |
 | Temporary data | The app creates a temporary browser profile. PDF conversion can write draft DOCX or HTML, a converter profile and a PDF to a temporary directory. Cleanup is best effort. Crashes, backups, operating-system caches, browser activity or sync can leave copies. |
+| Field selection | The latest applied selection is held in the current window. Open documents retain their own choices. New sessions start with all 22 standard fields. |
+| Windows package | Setup copies application files under the current user’s LocalAppData, adds shortcuts and registers an uninstall entry. The self-test processes a synthetic example in memory. Uninstalling does not remove exported documents or browser history. |
 | Local evaluation | The optional Bench window writes private annotation JSON beside the selected collection, including fingerprints and spans. A separate report can contain category codes, local case IDs and counts. Treat both as private. |
 | Optional models | The application uses locally supplied models in offline mode. Verify model sources independently before enabling them. |
 

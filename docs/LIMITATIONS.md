@@ -1,8 +1,8 @@
 # محدودیت‌ها | Limitations
 
-**نسخهٔ ۰٫۱۱٫۰ RC4 برای بررسی و آزمایش سورس است.** هیچ خروجی صرفاً با عبور از آزمون نرم‌افزار مجوز انتشار پیدا نمی‌کند.
+**نسخهٔ ۰٫۱۱٫۰ RC5 برای آزمون بستهٔ ویندوز است.** هیچ خروجی صرفاً با عبور از آزمون نرم‌افزار مجوز انتشار پیدا نمی‌کند.
 
-- در حالت پیش‌فرض فقط شمارهٔ تماس انتخاب شده است. فعال بودن همهٔ فیلدها نیز تضمین نمی‌کند تمام نشانه‌های هویتی پیدا شوند.
+- هر نشست با ۲۲ فیلد شروع می‌شود. فعال بودن همهٔ فیلدها تضمین نمی‌کند تمام نشانه‌های هویتی پیدا شوند.
 - ورودی‌ها DOCX، فایل PDF دارای متن قابل استخراج و TXT با کدگذاری UTF-8 هستند. عکس، اسکن و نوشتهٔ داخل تصویر با OCR بررسی نمی‌شوند. فرمت قدیمی DOC پشتیبانی نمی‌شود.
 - رابط حداکثر ۲۰ فایل، هرکدام تا ۲۰ مِبی‌بایت و مجموعاً تا ۱۰۰ مِبی‌بایت را می‌پذیرد. محدودیت‌های ساختار و طول متن هم ممکن است مانع پردازش شوند.
 - در متن فارسی، فاصله‌گذاری، حروف عربی، نام‌های چندبخشی و ردیف‌های ادغام‌شده روی تشخیص اثر دارند. نمونهٔ خطای شناخته‌شده در پایلوت، پیشنهاد «کار می‌روند» به‌عنوان نام شخص است. برای تشخیص خطای مشابه، سطرهای راهنما و عنوان جدول‌ها را هم ببینید.
@@ -17,4 +17,4 @@
 3. Reopen the exported copy. Check visible text, extractable text, properties and embedded content. Compare it with the intended draft.
 4. Assess indirect identification from the facts, rare events, location and timeline. Withhold uncertain documents. Never send a client document as a bug report.
 
-The baseline is a source preview. No Windows installer, signed executable, OCR engine or model pack is included. Synthetic checks are not a certification for real-world publication.
+The Windows x64 test build is unsigned. It includes a private Python runtime and requires Edge or Chrome. It omits OCR and model packs. Synthetic checks are not a certification for real-world publication.

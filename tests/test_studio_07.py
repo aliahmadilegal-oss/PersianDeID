@@ -14,7 +14,7 @@ TEXT='خواهان: سارا نمونه، شماره تماس: +98 912 345 6789\
 class WebTests(unittest.TestCase):
     def setUp(self):
         self.app=Workspace()
-        self.doc=self.app.start(TEXT.encode(),'.txt','no-ai',{})
+        self.doc=self.app.start(TEXT.encode(),'.txt','no-ai',{'fields':['phone']})
         self.key={'session':self.doc['session'],'batch':1}
     def update(self,fields=None,**others):
         if fields is not None:others['fields']=fields
@@ -22,7 +22,24 @@ class WebTests(unittest.TestCase):
         self.key['batch']=r['batch']
         return r
     def finish(self,**others):return self.app.update('finish',dict(self.key,**others))
-    def test_initial(self):
+    def test_default_and_opt_out(self):
+        opts=configuration()
+        default=self.app.start(TEXT.encode(),'.txt','no-ai',{})
+        self.assertEqual(default['fields'],sorted(opts['fields']))
+        self.assertEqual(default['fields'],opts['presets']['all'])
+        self.assertNotIn(opts['numbers'],default['fields'])
+        self.assertFalse(default['auto'])
+        self.assertEqual([x['action'] for x in default['items'] if x['kind']=='phone'],['REMOVE']*2)
+        active=[f for f in default['fields'] if f!='phone']
+        narrower=self.app.update('configure',dict(default,fields=active))
+        for kind,action in [('date','REVIEW'),('amount','REVIEW'),('law','KEEP'),('phone','KEEP')]:
+            rows=[x['action'] for x in narrower['items'] if x['kind']==kind]
+            self.assertTrue(rows,kind)
+            self.assertEqual(set(rows),{action})
+        empty=self.app.start(TEXT.encode(),'.txt','no-ai',{'fields':[]})
+        self.assertEqual(empty['fields'],[])
+        self.assertFalse(any(x['action']=='REMOVE' for x in empty['items']))
+    def test_phone_preset(self):
         cfg=configuration()
         self.assertEqual(len(cfg['fields']),22)
         self.assertEqual(self.doc['fields'],['phone'])
@@ -91,7 +108,7 @@ class WebTests(unittest.TestCase):
         with self.assertRaises(InputError):self.finish()
     def test_pdf_docx(self):
         for ext,source in (('.pdf',pdf_sample('phone: 09123456789')),('.docx',docx_sample())):
-            r=self.app.start(source,ext,'no-ai',{})
+            r=self.app.start(source,ext,'no-ai',{'fields':['phone']})
             out=self.app.update('finish',r)
             self.assertEqual(out['report']['removed'],{'phone':1})
             self.assertIn('(حذف شده)',out['draft'])

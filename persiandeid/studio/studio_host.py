@@ -1,4 +1,4 @@
-"""PersianDeID Studio 0.11.0 RC4. Single local window, isolated in-memory document slots."""
+"""PersianDeID Studio 0.11.0 RC5. Single local window, isolated in-memory document slots."""
 import argparse
 import json
 import os

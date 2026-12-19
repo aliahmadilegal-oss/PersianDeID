@@ -1,6 +1,12 @@
-# اجرای سورس | Source setup
+# راهنمای اجرا | Setup
 
-## Windows
+## نصب ویندوز x64
+
+[راهنمای اجرای آزمایشی](../installer/START.md) و [روش ساخت و کنترل بسته](../installer/README.md) را ببینید. نسخهٔ نصب‌شده برای کاربر فعلی است. پیش از نصب مجدد پنجره را ببندید. برای حذف به بخش برنامه‌های نصب‌شدهٔ ویندوز بروید. بسته امضای دیجیتال ندارد. قبل از اجرا، SHA-256 فایل را با مقدار منتشرشده از منبع مورد اعتماد مقایسه کنید. ابزارهای حفاظتی سیستم را خاموش نکنید.
+
+در هر دو نسخهٔ نصبی و قابل حمل، Python داخلی استفاده می‌شود. حالت پایه مدل لازم ندارد و در نصب، چیزی دانلود نمی‌شود. برای رابط برنامه به Edge یا Chrome نصب‌شده نیاز دارید. راه‌اندازی مدل‌های محلی و ابزارهای Bench در نسخهٔ سورس مستند شده‌اند.
+
+## اجرای سورس در ویندوز
 
 ۱. [سورس](https://github.com/aliahmadilegal-oss/PersianDeID/archive/refs/heads/main.zip) را کامل استخراج کنید. فایل فرمان را از داخل ZIP اجرا نکنید. برای تکرار یک آزمایش، شناسهٔ کامیت را هم یادداشت کنید.
 
@@ -48,7 +54,7 @@ python -m pip wheel --no-deps --no-index --no-build-isolation --wheel-dir dist .
 Install in a new environment with an approved local wheelhouse containing matching pypdf and typing_extensions builds. Replace WHEELHOUSE with the path to that directory.
 
 ```sh
-python -m pip install --no-index --find-links WHEELHOUSE dist/persiandeid-0.11.0rc4-py3-none-any.whl
+python -m pip install --no-index --find-links WHEELHOUSE dist/persiandeid-0.11.0rc5-py3-none-any.whl
 ```
 
 The wheel contains Python code and UI assets. It does not include an interpreter or the checkout's tests and vendored dependencies. For the offline source workflow keep the checkout intact.

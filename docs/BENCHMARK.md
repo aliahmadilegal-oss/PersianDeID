@@ -2,7 +2,11 @@
 
 نمونه‌های زیر ساختگی‌اند. هیچ عددی دقت کل آرشیو یا ایمنی انتشار سند واقعی را نشان نمی‌دهد. نتیجهٔ «پذیرش همه» شبیه‌سازی است. هیچ بازبین انسانی در محاسبهٔ آن دخالت ندارد.
 
-## RC4 source preview
+## RC5 packaging checks
+
+RC5 re-ran all four synthetic evaluations below. After normalizing the displayed version, the JSON results matched the RC4 baseline. 38 of the 66 generated forms met the expected output automatically, including 30 negative controls. All 66 matched when the scripted review decisions were applied. These results test particular fixtures and do not estimate the success rate on private documents. Choosing every field does not bypass review.
+
+## RC4 source baseline
 
 Run from the checkout root with Python 3.12, baseline mode, no model weights. In the commands below replace SCRIPT with the filename from the table.
 

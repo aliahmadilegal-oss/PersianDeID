@@ -1,6 +1,10 @@
 # Changes | تغییرات
 
-## Unreleased
+## 0.11.0rc5 · Windows test build · 2026-12-19
+
+- Studio starts with all 22 standard fields enabled. Deselecting one field in a broad selection preserves the review step for dates and amounts. The all-digits option is independent.
+- Added a per-user Windows x64 installer, a portable build and an offline package check. Both builds use the embedded Python runtime and the baseline local pipeline. Model weights and the optional Bench tools stay separate.
+- Added [build instructions and Windows checks](installer/README.md).
 
 - Fixed the review example on Windows output streams using cp1252. The example now emits UTF-8 without requiring a Python startup flag. No detection rules changed.
 - Added regression checks for Persian output and for the order of the company, project label and mask in the right-to-left print source. See the [pilot observations](docs/BENCHMARK.md#windows-pilot).

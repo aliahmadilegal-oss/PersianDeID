@@ -5,3 +5,4 @@
 vendor/** -text linguist-vendored
 persiandeid/studio/assets/** -text
 tests/synthetic/** -text
+*.ico binary

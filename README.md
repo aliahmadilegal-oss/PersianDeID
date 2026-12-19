@@ -1,4 +1,4 @@
-# PersianDeID
+# <img src="persiandeid/studio/assets/persiandeid.svg" width="58" height="58" align="absmiddle" alt=""> PersianDeID
 
 **هویت‌زدایی اسناد حقوقی فارسی** · [English](README.en.md) · [راهنمای اجرا](docs/INSTALL.md) · [روش ارزیابی](docs/BENCHMARK.md) · [محدودیت‌ها](docs/LIMITATIONS.md)
 

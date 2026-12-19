@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-<g fill="none" stroke="#ff5648" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter">
-<path id="legs" d="M21 19 13 9 15 3M19 22 7 16 3 9M20 25 7 26 2 34M21 28 12 35 12 44"/>
-<path d="M27 19 35 9 33 3M29 22 41 16 45 9M28 25 41 26 46 34M27 28 36 35 36 44"/>
-</g><path fill="#ff5648" d="m24 12 5 8-2 4 3 5-6 10-6-10 3-5-2-4Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 9 840 840" width="840" height="840" role="img" aria-labelledby="title">
+  <title id="title">PersianDeID</title>
+  <path fill="#0068FB" d="M156 327H210V347L110 448L160 498H283L239 549H136L37 448ZM689 327H631V347L734 448L684 498H561L606 549H708L809 448Z"/>
+  <path fill="#7149FA" d="M473 180H538L497 280H720V330H476L355 628H518V678H230V628H291L412 330H128V280H432Z"/>
 </svg>

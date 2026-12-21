@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the exact source revision used. No DOI has been issued for this build."
+message: "Cite the exact source revision and, if applicable, the AI Desktop RC5.1.2 installer. The version field identifies the shared engine. No DOI has been issued for this build."
 type: software
 title: "PersianDeID — Persian Legal Document De-identification Framework"
 authors:

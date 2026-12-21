@@ -2,7 +2,9 @@
 
 **هویت‌زدایی اسناد حقوقی فارسی** · [English](README.en.md) · [راهنمای اجرا](docs/INSTALL.md) · [روش ارزیابی](docs/BENCHMARK.md) · [محدودیت‌ها](docs/LIMITATIONS.md)
 
-**نسخهٔ آزمایشی ۰٫۱۱٫۰ RC5** · [دریافت سورس](https://github.com/aliahmadilegal-oss/PersianDeID/archive/refs/heads/main.zip)
+**PersianDeID Studio AI Desktop · RC5.1.2 · بتای عمومی**
+
+[نسخه‌های ویندوز در GitHub Releases](https://github.com/aliahmadilegal-oss/PersianDeID/releases) · [راهنمای نصب و بررسی فایل](docs/DESKTOP.md) · [دریافت سورس](https://github.com/aliahmadilegal-oss/PersianDeID/archive/refs/heads/main.zip)
 
 PersianDeID Studio روی رایانهٔ شما مواردی مثل نام اشخاص، شمارهٔ تماس و شناسه‌های پرونده را برای بازبینی پیشنهاد می‌کند. می‌توانید هر پیشنهاد را جداگانه بپذیرید یا رد کنید، پیش‌نویس را اصلاح کنید و از آن Word و PDF بگیرید. نسخهٔ پایه به مدل یا کلید API نیاز ندارد.
 
@@ -10,7 +12,9 @@ PersianDeID Studio روی رایانهٔ شما مواردی مثل نام اش�
 
 ## شروع با ویندوز
 
-۱. برای باز کردن پنجره به Edge یا Chrome نیاز دارید. در ویندوز x64، اگر [بستهٔ آزمایشی](installer/START.md) را دارید، فایل `PersianDeID-Studio-Setup-x64.exe` را اجرا کنید. در نسخهٔ قابل حمل، کل ZIP را استخراج کنید و `PersianDeID Studio.exe` را باز کنید. هر دو بسته Python را همراه دارند. اگر سورس را از GitHub گرفته‌اید، آن را کامل استخراج کنید و با Python نسخهٔ ۳٫۱۰ یا بالاتر **PersianDeID.cmd** را باز کنید.
+۱. در ویندوز x64، فایل `PersianDeID-AI-RC5.1.2-Desktop-x64.exe` (حدود ۱۹۲ مگابایت) را پیش از اجرا با هش راهنما تطبیق دهید. این نسخه امضای دیجیتال ندارد و به WebView2 نیاز دارد. برای دریافت دو مدل محلی (حدود ۱٫۳۱ گیگابایت) **Yes** و برای معرفی پوشه‌های مدل **No** را انتخاب کنید. Python همراه نصاب است. حالت پیش‌فرض از قواعد و هر دو مدل استفاده می‌کند.
+
+اگر نسخهٔ پایه را از [سورس](docs/INSTALL.md) اجرا می‌کنید، به Python نسخهٔ ۳٫۱۰ یا بالاتر و Edge یا Chrome نیاز دارید. فایل `PersianDeID.cmd` را از پوشهٔ استخراج‌شده باز کنید. در این حالت مدل لازم نیست.
 
 ۲. «ورود متن» را بزنید و جملهٔ ساختگی زیر را وارد کنید.
 

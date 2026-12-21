@@ -2,6 +2,8 @@
 
 در حالت پایه برای پردازش سند به حساب کاربری، سرویس ابری یا کلید API نیاز ندارید. نرم‌افزار یک پنجرهٔ محلی باز می‌کند. متن، تصمیم‌ها و پیش‌نویس‌ها را مانند اصل سند محرمانه در نظر بگیرید.
 
+نصاب نسخهٔ AI برای دریافت مدل‌ها به Hugging Face متصل می‌شود. برای استفاده از پوشه‌های محلی گزینهٔ No را بزنید. فایل‌های نیمه‌کاره و گزارش نصب ممکن است روی رایانه بمانند.
+
 | Stage | What happens |
 | --- | --- |
 | Open | The browser reads selected files or pasted text. Studio communicates with a Python server on 127.0.0.1. The session URL contains an access token. Do not share it. |
@@ -11,6 +13,8 @@
 | Field selection | The latest applied selection is held in the current window. Open documents retain their own choices. New sessions start with all 22 standard fields. |
 | Windows package | Setup copies application files under the current user’s LocalAppData, adds shortcuts and registers an uninstall entry. The self-test processes a synthetic example in memory. Uninstalling does not remove exported documents or browser history. |
 | Local evaluation | The optional Bench window writes private annotation JSON beside the selected collection, including fingerprints and spans. A separate report can contain category codes, local case IDs and counts. Treat both as private. |
+| AI Desktop setup | The default setup contacts Hugging Face and its download servers for model files. They can see connection metadata such as the IP address. Choose No to import local folders. Setup uses synthetic text for its offline test. |
+| AI Desktop storage | Interrupted model downloads may remain under `%LOCALAPPDATA%\PersianDeID\Downloads`. Setup writes `%TEMP%\PersianDeID-Setup-5.1.2.log`. Treat diagnostic files as private and remove identifying information before sharing. |
 | Optional models | The application uses locally supplied models in offline mode. Verify model sources independently before enabling them. |
 
 از پوشهٔ غیرهمگام‌سازی‌شده و دستگاه مورداعتماد استفاده کنید. در پایان، تاریخچهٔ نشست را پاک کنید و محل ذخیرهٔ خروجی‌ها را ببینید. فایل‌های واقعی، شناسه‌ها، تصویر صفحه، نشانی نشست، مسیر سیستم و گزارش‌های خصوصی جایی در Issues یا Pull Requests ندارند.

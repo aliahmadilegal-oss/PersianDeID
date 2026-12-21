@@ -83,3 +83,4 @@ models/*
 !tests/expected.json
 !requirements.txt
 !.github/workflows/windows-package.yml
+!installer/desktop/spec.json

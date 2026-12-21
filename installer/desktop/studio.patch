@@ -1,0 +1,201 @@
+--- a/persiandeid/studio/launch.py
++++ b/persiandeid/studio/launch.py
+@@ -23,7 +23,7 @@
+         import ctypes
+         if (directory/'runtime/pythonw.exe').is_file():
+-            message='برنامه باز نشد. دسترسی به Edge یا Chrome و کامل بودن پوشهٔ برنامه را بررسی کنید. در صورت نیاز برنامه را دوباره نصب کنید.'
++            message='برنامه باز نشد. نصب WebView2 Runtime و کامل بودن پوشهٔ برنامه را بررسی کنید. در صورت نیاز برنامه را دوباره نصب کنید.'
+         else:
+-            message='برنامه باز نشد. بررسی کنید که فایل فشرده کاملاً استخراج شده، پایتون ۳٫۱۰ یا بالاتر و مرورگر Edge یا Chrome در دسترس باشند.'
++            message='برنامه باز نشد. بررسی کنید که فایل فشرده کاملاً استخراج شده، پایتون ۳٫۱۰ یا بالاتر و WebView2 Runtime در دسترس باشند.'
+         ctypes.windll.user32.MessageBoxW(None, message, 'PersianDeID Studio', 16)
+         raise SystemExit(1) from None
+--- a/persiandeid/studio/studio.html
++++ b/persiandeid/studio/studio.html
+@@ -4,5 +4,5 @@
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="persiandeid-session" content="__TOKEN__">
+-<title>PersianDeID Studio 0.11.0 RC5</title>
++<title>PersianDeID Studio 0.11.0 RC5.1 AI</title>
+ <link rel="icon" href="/persiandeid.svg"><link rel="stylesheet" href="/studio.css">
+ <script defer src="/spider.js"></script><script defer src="/studio.js"></script>
+@@ -97,7 +97,7 @@
+ </main>
+ <footer>
+-  <div class="row"><i></i><span>LOCAL</span><em>/</em><span>V0.11.0 RC5</span></div>
++  <div class="row"><i></i><span>LOCAL</span><em>/</em><span>V0.11.0 RC5.1 AI</span></div>
+   <div id="hint" dir="rtl">برای حذف دستی، بخشی از متن را انتخاب کنید.</div>
+-  <div class="row" dir="rtl"><svg><use href="#shield"/></svg><span>پردازش روی دستگاه</span><em>·</em><button id="engine" class="quiet" aria-label="وضعیت موتورهای تشخیص" title="وضعیت موتورهای تشخیص">قواعد محلی</button></div>
++  <div class="row" dir="rtl"><svg><use href="#shield"/></svg><span>پردازش روی دستگاه</span><em>·</em><button id="engine" class="quiet" aria-label="وضعیت موتورهای تشخیص" title="وضعیت موتورهای تشخیص">در حال بررسی مدل‌ها</button></div>
+ </footer>
+ <div id="manual" hidden dir="rtl" role="group" aria-label="حذف انتخاب دستی">
+@@ -145,5 +145,10 @@
+   <div class="dialogTitle"><h2>تنظیمات و راهنما</h2><button class="icon close" aria-label="بستن"><svg><use href="#x"/></svg></button></div>
+   <label for="mode">موتور تشخیص برای شروع بعدی</label>
+-  <select id="mode"><option value="no-ai">قواعد محلی</option><option value="peyma" disabled>قواعد و مدل پیکرهٔ پِیما</option><option value="union" disabled>قواعد و هر دو مدل محلی</option></select>
++  <select id="mode" aria-describedby="modelNote">
++   <option value="union" selected disabled>قواعد و هر دو مدل محلی (پیش‌فرض)</option>
++   <option value="peyma" disabled>سریع‌تر · قواعد و پِیما (احتمال خطای بیشتر)</option>
++   <option value="no-ai" disabled>سریع‌ترین · فقط قواعد (احتمال خطای بیشتر)</option>
++   <option value="" hidden disabled>موتور را انتخاب کنید</option>
++  </select>
+   <p id="modelNote"></p><button id="inspectEngines">وضعیت موتورهای تشخیص</button>
+   <label class="check"><input type="checkbox" id="motion" checked>نمایش انیمیشن هنگام حذف</label>
+--- a/persiandeid/studio/studio.js
++++ b/persiandeid/studio/studio.js
+@@ -14,5 +14,20 @@
+  ['اعداد و ارجاعات',['date','amount','law','unknown','numbers']]
+ ];
+-const descMode={'no-ai':'قواعد محلی',peyma:'قواعد و پِیما',union:'قواعد و دو مدل محلی'};
++const descMode={'':'انتخاب موتور','no-ai':'فقط قواعد · سریع‌ترین',peyma:'قواعد و پِیما · سریع‌تر',union:'قواعد و دو مدل محلی'};
++let sessionMode='union';
++function modeNote(){
++ const mode=$('mode').value;
++ $('modelNote').textContent=mode==='union'
++  ?'قواعد، پِیما و مدل ترکیبی اجرا می‌شوند. شروع اولین تحلیل ممکن است کمی زمان ببرد.'
++  :mode?'در حالت سریع‌تر احتمال جا ماندن اطلاعات حساس بیشتر است. خروجی را بازبینی کنید.'
++  :'هر دو مدل آماده نیستند. برای ادامه، یک حالت موجود را انتخاب کنید.';
++}
++function requireMode(){
++ if(config.modes.includes($('mode').value))return true;
++ if($('library').open)$('library').close();
++ modeNote();
++ if(!$('options').open)$('options').showModal();
++ return false;
++}
+ const tabs=['REMOVE','REVIEW','KEEP'];
+ let state=null, choices={}, extras=[], ordered=[], counts={}, activeTab='REMOVE', selected=null;
+@@ -515,4 +530,6 @@
+ function activate(file){
+  const snap=file?.saved;
++ $('mode').value=snap?.mode||sessionMode;
++ modeNote();
+  // A previously opened document keeps its own choices. New files inherit the
+  // last applied selection, even after the reviewer revisits an older file.
+@@ -521,5 +538,5 @@
+  if(snap){
+   ({state,choices,extras,ended,activeTab,auto}=snap);filter=new Set(snap.filter);
+-  $('mode').value=snap.mode;
++
+   lastFailure=snap.failure;
+   if(state){renderDocument();$('reader').scrollTop=snap.scroll;progress(1)}
+@@ -568,5 +585,5 @@
+ }
+ function startGroup(){
+- if(locked())return;
++ if(locked()||!config||!requireMode())return;
+  stash();
+  const jobs=pending();
+@@ -580,5 +597,5 @@
+  activate(f);
+  if(!f.saved||!f.custom){
+-  filter=new Set(flight.fields);auto=flight.auto;$('mode').value=flight.mode;
++  filter=new Set(flight.fields);auto=flight.auto;$('mode').value=flight.mode;modeNote();refreshVisible();
+  }
+  return start();
+@@ -609,4 +626,5 @@
+ async function start(){
+  if(locked()||!config||!sourceFile||!(auto||filter.size))return;
++ if(!requireMode())return;
+  if(edited()&&!await asking('بررسی دوباره','با شروع دوباره، تصمیم‌های دستی فعلی پاک می‌شوند.','شروع دوباره'))return;
+  resetUI(sourceFile,hidden);
+@@ -894,5 +912,10 @@
+  try{window.print()}finally{copy.remove();document.body.classList.remove('printing')}
+ };
+-$('mode').onchange=()=>{if(sourceFile)sourceFile.custom=true};
++$('mode').onchange=()=>{
++ if(!config?.modes.includes($('mode').value))return;
++ sessionMode=$('mode').value;
++ if(sourceFile)sourceFile.custom=true;
++ modeNote();refreshVisible();
++};
+ $('effect').onchange=()=>{walker.style=$('effect').value;stopMotion()};
+ let lastFailure=null,awaiting=false;
+@@ -976,5 +999,5 @@
+  const flags=[...new Set((state?.warnings||[]).map(v=>warnNames[v.split(':')[0].replace('docx_','')]||'جزء پشتیبانی‌نشده'))];
+  $('diagNote').textContent=(flags.length?'موارد نیازمند توجه در ورودی\n'+flags.join('، ')+'\n':'')+
+-  (state?'تعدادها برای استخراج، قطعه‌های متن Word هستند و برای موتورهای تشخیص، شواهد هر مرحله. شمارش‌ها قابل جمع نیستند. صفر بودن موارد مشکوک تضمین انتشار نیست.':'در حالت «قواعد محلی» هیچ مدل زبانی اجرا نمی‌شود.');
++  (state?'تعدادها برای استخراج، قطعه‌های متن Word هستند و برای موتورهای تشخیص، شواهد هر مرحله. شمارش‌ها قابل جمع نیستند. صفر بودن موارد مشکوک تضمین انتشار نیست.':($('mode').value?'موتور انتخاب‌شده برای شروع بعدی · '+descMode[$('mode').value]:'موتور را در تنظیمات انتخاب کنید.'));
+  $('diagnostics').showModal();
+ }
+@@ -989,5 +1012,8 @@
+   sessionOptions=options();
+   for(let opt of $('mode').options)opt.disabled=!config.modes.includes(opt.value);
+-  $('modelNote').textContent=config.modes.length===1?'قواعد و تشخیص ساختار فعال‌اند. مدل زبانی در این محیط آماده نیست.':'مدل‌های محلی قابل انتخاب‌اند. وضعیت اجرای واقعی پس از شروع نمایش داده می‌شود.';
++  sessionMode=config.modes.includes('union')?'union':'';
++  $('mode').value=sessionMode;
++  modeNote();refreshVisible();
++  if(!sessionMode)toast('هر دو مدل آماده نیستند. موتور را در تنظیمات انتخاب کنید.');
+   buildFields();toolbar();
+  }catch(e){toast(errorMessage(e))}
+--- a/persiandeid/studio/studio_host.py
++++ b/persiandeid/studio/studio_host.py
+@@ -11,5 +11,4 @@
+ import threading
+ import time
+-import webbrowser
+ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+@@ -46,19 +45,16 @@
+     return list(dict.fromkeys(candidates))
+
+-def launch_window(url, profile):
+-    for app in browsers():
+-        if app.is_file():
+-            try:
+-                return subprocess.Popen([str(app), '--app='+url, '--user-data-dir='+profile,
+-                    '--no-first-run','--no-default-browser-check','--disable-sync',
+-                    '--disable-background-networking','--disable-extensions','--disable-translate',
+-                    '--disable-features=msEdgeFirstRunExperience,msEdgeSignin,Translate',
+-                    '--window-size=1420,930','--start-maximized'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+-            except OSError:
+-                pass
+-    if os.name=='nt' or not webbrowser.open(url):
+-        raise RuntimeError('No browser')
+-    return None
+-
++def launch_window(url,profile):
++    """Use a private WinForms/WebView2 window. Never open a browser tab."""
++    host=ROOT.parents[1]/'desktop'/'StudioWindow.exe'
++    proc=subprocess.Popen([str(host),profile],cwd=str(host.parent),stdin=subprocess.PIPE,
++                          stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
++    try:
++        proc.stdin.write((url+'\n').encode('ascii'))
++        proc.stdin.close()
++    except OSError:
++        proc.terminate()
++        raise
++    return proc
+
+ def make_server(studio, port=0, token=None):
+@@ -166,5 +162,5 @@
+                     elif self.path=='/analyze':
+                         ext=self.headers.get('X-PersianDeID-Ext','')
+-                        mode=self.headers.get('X-PersianDeID-Mode','no-ai')
++                        mode=self.headers.get('X-PersianDeID-Mode','union')
+                         options=json.loads(self.headers.get('X-PersianDeID-Options','{}'))
+                         if ext not in EXT or not isinstance(options,dict):raise InputError('unsupported input')
+@@ -199,5 +195,5 @@
+                     'stale':'نشست سند تغییر کرده است. سند را دوباره باز کنید.',
+                     'pending':'موارد مشکوک را پیش از ذخیره بررسی کنید.',
+-                    'mode':'مدل انتخابی در دسترس نیست. اجرای بدون مدل نیاز به انتخاب «قواعد محلی» دارد.',
++                    'mode':'مدل انتخابی در دسترس نیست. برای تغییر حالت، موتور دیگری را از تنظیمات انتخاب کنید.',
+                     'writer':'خروجی Word با پیش‌نویس سازگار نبود. ذخیره متوقف شد.'}
+                 self.send(400,{'error':extra.get(str(e),error_message(e))})
+@@ -226,5 +222,5 @@
+             print(server.url,flush=True)
+         server.timeout=.5
+-        while not launch or time.monotonic()<server.close_at:
++        while not launch or proc.poll() is None:
+             server.handle_request()
+     except KeyboardInterrupt:
+@@ -239,5 +235,8 @@
+                 except subprocess.TimeoutExpired:
+                     pass
+-            shutil.rmtree(profile,ignore_errors=True)
++            for _ in range(25):
++                shutil.rmtree(profile,ignore_errors=True)
++                if not os.path.exists(profile):break
++                time.sleep(.15)
+
+

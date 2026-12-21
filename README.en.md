@@ -2,13 +2,19 @@
 
 **Persian Legal Document De-identification Framework** · [فارسی](README.md) · [Download source](https://github.com/aliahmadilegal-oss/PersianDeID/archive/refs/heads/main.zip)
 
-**0.11.0 RC5 · Windows packaging candidate.** PersianDeID Studio helps a reviewer identify and mask sensitive spans in Persian legal text. It reads DOCX, text-based PDF and UTF-8 TXT. It can rebuild a Word document or generate a PDF after review. The default pipeline runs locally without an API key or model download.
+**PersianDeID Studio AI Desktop · RC5.1.2 · Public beta**
+
+[Windows x64 releases](https://github.com/aliahmadilegal-oss/PersianDeID/releases) · [Setup and checksum](docs/DESKTOP.md) · [Desktop build](installer/desktop/README.md)
+
+PersianDeID Studio helps a reviewer identify and mask sensitive spans in Persian legal documents. It reads DOCX, text-based PDF and UTF-8 TXT. Review individual suggestions and export a Word document or PDF. Document processing runs locally without an API key.
 
 > Use synthetic inputs first. A successfully exported file may still contain identifiers. Compare the saved file with the original and check whether people could be identified indirectly.
 
 ## Try it
 
-Windows x64 requires Edge or Chrome. If you have the [test packages](installer/README.md), run `PersianDeID-Studio-Setup-x64.exe` or extract the entire portable ZIP and open `PersianDeID Studio.exe`. Both packages include Python. A GitHub source archive requires Python 3.10+ installed separately. Extract the entire source tree and open `PersianDeID.cmd`. From the checkout root you can also run:
+Verify the unsigned `PersianDeID-AI-RC5.1.2-Desktop-x64.exe` (192 MB) before running it. This edition includes Python and uses WebView2. Choose **Yes** to download both models (up to 1.31 GB) or **No** to import complete local folders. Rules, Peyma and Combined run locally by default.
+
+For the base edition without AI, extract the entire source archive and open `PersianDeID.cmd` with Python 3.10+ and Edge or Chrome installed. Alternatively, run this command from the checkout root.
 
 ```sh
 python -B -E -m persiandeid

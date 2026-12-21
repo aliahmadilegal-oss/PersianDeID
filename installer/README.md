@@ -2,6 +2,8 @@
 
 [راهنمای فارسی کاربر](START.md) · [Evaluation](../docs/BENCHMARK.md) · [Limitations](../docs/LIMITATIONS.md)
 
+For the **AI Desktop RC5.1.2** installer, see the [desktop build](desktop/README.md) and [setup guide](../docs/DESKTOP.md). The instructions below cover the base edition.
+
 The RC5 build targets Windows 10 and 11 x64. Setup installs for the current user, creates Desktop and Start Menu shortcuts and registers an uninstaller. Portable users extract the entire ZIP and open **PersianDeID Studio.exe**. Both editions require Edge or Chrome for the local window. The standard runtime contains the local rules, manual review and Word/PDF support. No system Python, API key, account or model download is needed. Use the source checkout for Bench or optional NER environments.
 
 ## Build on Debian 13 x64

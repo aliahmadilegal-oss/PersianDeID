@@ -17,6 +17,12 @@ ROOT_FILES = {".gitignore", ".gitattributes", "pyproject.toml", "CITATION.cff", 
               "installer/START.md", "installer/README.md", "installer/build.py",
               "installer/launcher.c", "installer/setup.nsi", "installer/version.rc",
               "installer/test-windows.ps1", ".github/workflows/windows-package.yml", "tools/approved.sha256", "models/requirements-ner.txt"}
+ROOT_FILES.update("installer/desktop/" + name for name in (
+    "README.md", "Window.cs", "application.sha256", "assemble.py",
+    "check.py", "desktop.nsi", "install.py", "make.sh",
+    "progress.c", "progress.rc", "spec.json", "studio.patch",
+    "test_resume.py", "windows.lock", "worker.py",
+))
 CODE = re.compile(r"(?:persiandeid/(?:core/|bench/|studio/)?\w+\.py|"
                   r"persiandeid/studio/(?:studio\.(?:html|css|js)|spider\.js)|"
                   r"tests/\w+\.(?:py|cjs)|tools/\w+\.py|examples/\w+\.py|"

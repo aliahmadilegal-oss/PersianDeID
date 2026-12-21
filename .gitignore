@@ -84,3 +84,4 @@ models/*
 !requirements.txt
 !.github/workflows/windows-package.yml
 !installer/desktop/spec.json
+!installer/desktop/SHA256SUMS.txt

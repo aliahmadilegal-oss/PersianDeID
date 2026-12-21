@@ -18,6 +18,7 @@ ROOT_FILES = {".gitignore", ".gitattributes", "pyproject.toml", "CITATION.cff", 
               "installer/launcher.c", "installer/setup.nsi", "installer/version.rc",
               "installer/test-windows.ps1", ".github/workflows/windows-package.yml", "tools/approved.sha256", "models/requirements-ner.txt"}
 ROOT_FILES.update("installer/desktop/" + name for name in (
+    "SHA256SUMS.txt",
     "README.md", "Window.cs", "application.sha256", "assemble.py",
     "check.py", "desktop.nsi", "install.py", "make.sh",
     "progress.c", "progress.rc", "spec.json", "studio.patch",

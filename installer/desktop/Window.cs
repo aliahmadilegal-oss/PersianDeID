@@ -10,7 +10,8 @@ using System.Diagnostics;
 using System.Reflection;
 
 [assembly: AssemblyTitle("PersianDeID Studio")]
-[assembly: AssemblyVersion("0.11.0.5")]
+[assembly: AssemblyProduct("PersianDeID")]
+[assembly: AssemblyCompany("Ali Ahmadi")]
 class StudioWindow : Form {
     readonly WebView2 view = new WebView2();
     readonly string profile;

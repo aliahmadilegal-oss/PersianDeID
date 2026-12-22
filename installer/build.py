@@ -78,11 +78,12 @@ def runtime(bundle, stage, original):
                 raise ValueError('Changed standard library')
 
 
-def launcher(work, output, version, numbers):
+def launcher(work, output, version, numbers, product="PersianDeID Studio"):
     for name in ('studio.ico', 'version.rc', 'launcher.c', 'setup.nsi'):
         shutil.copyfile(HERE / name, work / name)
     rc = (work / 'version.rc').read_text('utf8')
     rc = rc.replace('FILE_VERSION', ','.join(numbers)).replace('DISPLAY_VERSION', f'"{version}"')
+    rc = rc.replace('VALUE "ProductName", "PersianDeID Studio"', f'VALUE "ProductName", "{product}"')
     (work / 'version.rc').write_text(rc, encoding='utf8')
     gcc = shutil.which(PREFIX + 'gcc-posix') or PREFIX + 'gcc'
     subprocess.run([PREFIX + 'windres', '--preprocessor=' + gcc,

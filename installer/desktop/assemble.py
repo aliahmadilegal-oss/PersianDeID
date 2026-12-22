@@ -1,6 +1,7 @@
 """Build AI Desktop from an unpacked baseline, WebView2 SDK and Windows wheels."""
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -8,7 +9,9 @@ import sys
 from zipfile import ZipFile, ZIP_DEFLATED
 
 here = Path(__file__).resolve().parent
-root = here.parents[1]
+sys.path.insert(0, str(here.parent))
+from build import launcher
+from inputs import verify_dependencies
 base, sdk, wheels, out = map(lambda s: Path(s).resolve(), sys.argv[1:])
 out.mkdir(parents=True, exist_ok=False)
 build = out/'tmp'/'setup'
@@ -26,12 +29,27 @@ def check(folder, inventory):
             raise ValueError(name)
 
 check(base, base/'MANIFEST.sha256')
+verify_dependencies(wheels)
+# One Windows product version for all project-owned files in this build.
+version = re.search(r'^!define PD_VERSION "([0-9]+(?:\.[0-9]+){3})"$',
+                    (here/'desktop.nsi').read_text(), re.M)[1]
+numbers = version.split('.')
+(build/'product.h').write_text(
+    f'#define PD_NUMBERS {",".join(numbers)}\n#define PD_VERSION "{version}"\n')
+(build/'Version.cs').write_text(
+    'using System.Reflection;\n'
+    f'[assembly: AssemblyVersion("{version}")]\n'
+    f'[assembly: AssemblyFileVersion("{version}")]\n'
+    f'[assembly: AssemblyInformationalVersion("{version}")]\n')
 for n in ('desktop.nsi','check.py','install.py','spec.json','worker.py','progress.c','progress.rc'):
     shutil.copyfile(here/n, build/n)
 shutil.copyfile(here.parent/'studio.ico', build/'studio.ico')
 stage = out/'stage'
 shutil.copytree(base, stage)
 (stage/'MANIFEST.sha256').unlink()
+launcher_work = out/'launcher'
+launcher_work.mkdir()
+launcher(launcher_work, stage/'PersianDeID Studio.exe', version, numbers, product='PersianDeID')
 shutil.copytree(stage/'runtime', build/'base/runtime')
 subprocess.run(['git','apply','--whitespace=nowarn',str(here/'studio.patch')], cwd=stage, check=True)
 check(stage, here/'application.sha256')
@@ -46,7 +64,7 @@ with ZipFile(sdk) as z:
         (shell/('WebView2-'+name if name.endswith('.txt') else name)).write_bytes(z.read(item))
 subprocess.run(['mcs','-target:winexe','-platform:x64','-optimize+','-win32icon:studio.ico',
                 '-r:System.Drawing','-r:System.Windows.Forms','-r:shell/Microsoft.Web.WebView2.Core.dll',
-                '-r:shell/Microsoft.Web.WebView2.WinForms.dll','-out:shell/StudioWindow.exe',str(here/'Window.cs')],cwd=build,check=True)
+                '-r:shell/Microsoft.Web.WebView2.WinForms.dll','-out:shell/StudioWindow.exe','Version.cs',str(here/'Window.cs')],cwd=build,check=True)
 shutil.copytree(shell,stage/'desktop')
 shutil.copytree(wheels,stage/'vendor',dirs_exist_ok=True,ignore=lambda path, names: {'bin'} if Path(path) == wheels else set())
 models=json.loads((here/'spec.json').read_text())

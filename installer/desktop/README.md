@@ -27,3 +27,11 @@ ls "$D/out/design"
 The script checks the baseline manifest, SDK and packaged application source. It does not promise identical executable bytes. Tool versions, timestamps and packaging metadata can change. Do not substitute a rebuild for a verified release asset. The published checksum refers to the original installer.
 
 Test on a disposable Windows account. Verify both model sources, interrupted downloads, the two Finish choices, shortcuts, the local window, all three analysis modes, synthetic Word and PDF output and uninstall. Do not submit documents or unredacted logs in public issues.
+
+## Unsigned build check
+
+The [GitHub-hosted check](../../.github/workflows/ai-desktop-check.yml) tests the packaging changes in the signing preparation branch. It does not publish releases or request signatures. The temporary, unsigned CI artifact is for inspection only. Do not distribute or install it over the published RC5.1.2 build.
+
+The assembly script uses the NSIS product version for the launcher, desktop host and transfer DLL. The [input check](inputs.py) compares extracted dependencies with a reviewed inventory from the original Windows distribution. It skips the unused top-level script directory and pip-generated RECORD, REQUESTED and INSTALLER metadata. The digest covers relative paths and file content. Review upstream sources, licenses and diffs before changing the lock or digest.
+
+After a local build run `python3 -B installer/desktop/verify_candidate.py "$D/out"` with 7-Zip available. This extracts the installer, checks the embedded payload and compares its files against staging. The Windows job independently reads file properties. Neither check measures document accuracy or substitutes for interactive installation. Future signing requires SignPath approval, an explicit allowlist of first-party outputs, manual release approval and final signed Windows checks. See the [Code signing policy](../../docs/CODE_SIGNING.md).

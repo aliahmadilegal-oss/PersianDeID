@@ -85,3 +85,4 @@ models/*
 !.github/workflows/windows-package.yml
 !installer/desktop/spec.json
 !installer/desktop/SHA256SUMS.txt
+!.github/workflows/ai-desktop-check.yml

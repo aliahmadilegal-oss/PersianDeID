@@ -1,6 +1,6 @@
 # Changes | تغییرات
 
-## AI Desktop RC5.1.2 · Public beta · 2026-12-22
+## AI Desktop RC5.1.2 · Public release · 2026-12-22
 
 - The Windows x64 edition opens Studio in a WebView2 desktop window and starts with rules and both local models. The shared engine remains 0.11.0rc5.
 - Setup can resume interrupted model downloads, verify existing files or import two local folders. A progress window reports the transfer. Finish offers desktop shortcut and launch choices.

@@ -1,10 +1,10 @@
-# PersianDeID Studio AI Desktop · Public Beta
+# PersianDeID Studio AI Desktop · Windows x64 Public Release
 
 [یادداشت انتشار · Release notes](RELEASE-RC5.1.2.md) · [Download RC5.1.2](https://github.com/aliahmadilegal-oss/PersianDeID/releases/download/v0.11.0-rc.5.1.2/PersianDeID-AI-RC5.1.2-Desktop-x64.exe) · [Code signing policy](CODE_SIGNING.md) · [Source and build](../installer/desktop/README.md) · [Privacy](../PRIVACY.md) · [Limitations](LIMITATIONS.md)
 
 ## نصب و اولین اجرا
 
-- نسخهٔ بتای عمومی برای ویندوز ۱۰ و ۱۱ با معماری x64 طراحی شده است. نصب موفق روی یک سیستم ویندوز ۱۱ گزارش شده است. به WebView2 Runtime، نسخهٔ ۴٫۷٫۲ یا بالاتر ‎.NET Framework و حدود ۴ گیگابایت فضای آزاد نیاز دارید. Python همراه برنامه است.
+- نسخهٔ عمومی برای ویندوز ۱۰ و ۱۱ با معماری x64 طراحی شده است. نصب موفق روی یک سیستم ویندوز ۱۱ گزارش شده است. به WebView2 Runtime، نسخهٔ ۴٫۷٫۲ یا بالاتر ‎.NET Framework و حدود ۴ گیگابایت فضای آزاد نیاز دارید. Python همراه برنامه است.
 - نام فایل نصب `PersianDeID-AI-RC5.1.2-Desktop-x64.exe` است. حجم دقیق آن ۱۹۲٬۴۶۶٬۲۸۴ بایت است. فایل امضای دیجیتال ندارد. پیش از اجرا هش را بررسی کنید. اگر ویندوز هشدار داد، محافظت را غیرفعال نکنید.
 - با انتخاب پیش‌فرض **Yes**، نصب‌کننده دو مدل را از Hugging Face می‌گیرد. حجم دریافت تا حدود ۱٬۳۰۵ مگابایت است. اگر ارتباط قطع شد، با Retry یا اجرای دوبارهٔ نصب، ادامهٔ دریافت را امتحان کنید. سرور باید از ادامهٔ دانلود پشتیبانی کند.
 - برای نصب آفلاین **No** را بزنید و ابتدا پوشهٔ کامل Peyma و بعد Combined را انتخاب کنید. نام و نسخهٔ دقیق فایل‌ها در [فهرست مدل‌ها](../installer/desktop/spec.json) آمده است.

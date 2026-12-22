@@ -1,6 +1,6 @@
 # محدودیت‌ها | Limitations
 
-**نسخهٔ ۰٫۱۱٫۰ RC5 برای آزمون بستهٔ ویندوز است.** هیچ خروجی صرفاً با عبور از آزمون نرم‌افزار مجوز انتشار پیدا نمی‌کند.
+**دامنهٔ نسخهٔ عمومی ویندوز:** هیچ خروجی صرفاً با عبور از آزمون نرم‌افزار مجوز انتشار پیدا نمی‌کند.
 
 - هر نشست با ۲۲ فیلد شروع می‌شود. فعال بودن همهٔ فیلدها تضمین نمی‌کند تمام نشانه‌های هویتی پیدا شوند.
 - ورودی‌ها DOCX، فایل PDF دارای متن قابل استخراج و TXT با کدگذاری UTF-8 هستند. عکس، اسکن و نوشتهٔ داخل تصویر با OCR بررسی نمی‌شوند. فرمت قدیمی DOC پشتیبانی نمی‌شود.
@@ -17,4 +17,4 @@
 3. Reopen the exported copy. Check visible text, extractable text, properties and embedded content. Compare it with the intended draft.
 4. Assess indirect identification from the facts, rare events, location and timeline. Withhold uncertain documents. Never send a client document as a bug report.
 
-The Windows x64 test build is unsigned. It includes a private Python runtime and requires Edge or Chrome. It omits OCR and model packs. Synthetic checks are not a certification for real-world publication.
+The Windows x64 public installer is unsigned. The base edition includes a private Python runtime and requires Edge or Chrome; the AI Desktop edition uses WebView2 and downloads or imports model weights separately. OCR is not supported. Synthetic checks are not a certification for real-world publication.

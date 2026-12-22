@@ -1,6 +1,6 @@
 # AI Desktop for Windows x64
 
-[Public beta notes and setup](../../docs/DESKTOP.md) · [Base packaging](../README.md) · [Code signing policy](../../docs/CODE_SIGNING.md)
+[Public release notes and setup](../../docs/DESKTOP.md) · [Base packaging](../README.md) · [Code signing policy](../../docs/CODE_SIGNING.md)
 
 The tested binary identifies as RC5.1.2. Its shared Python engine is 0.11.0rc5. The AI edition applies [the desktop changes](studio.patch) to four Studio files at packaging time. This keeps the source-only build usable without a model runtime. The in-app version line can show RC5.1, while Windows Apps identifies the installer revision.
 

@@ -1,4 +1,4 @@
-## PersianDeID Studio · بتای عمومی ویندوز
+## PersianDeID Studio · نسخهٔ عمومی ویندوز
 
 برای شروع، فایل **PersianDeID-AI-RC5.1.2-Desktop-x64.exe** را از Assets دریافت کنید. نصب Python جداگانه لازم نیست. گزینهٔ Yes هر دو مدل را دانلود می‌کند و No برای انتخاب پوشه‌های مدل روی رایانه است.
 
@@ -7,13 +7,13 @@
 - ۲۲ فیلد استاندارد فعال و اجرای پیش‌فرض قواعد، Peyma و Combined
 - امکان ادامهٔ دانلود قطع‌شده و بررسی هش مدل‌ها
 
-این نسخه آزمایشی و بدون امضای دیجیتال است. ابتدا از اسناد ساختگی استفاده کنید. پیش از انتشار هر سند، خروجی را مستقلاً بررسی کنید. اسناد واقعی و اطلاعات هویتی را در Issues نفرستید.
+نصاب این نسخه فاقد امضای دیجیتال است. ابتدا از اسناد ساختگی استفاده کنید. پیش از انتشار هر سند، خروجی را مستقلاً بررسی کنید. اسناد واقعی و اطلاعات هویتی را در Issues نفرستید.
 
-## Windows x64 public beta
+## Windows x64 public release
 
-Windows 10/11 x64, WebView2 Runtime, .NET Framework 4.7.2+, 4 GB free. The 192.47 MB installer includes Python. Model setup downloads up to 1.31 GB from Hugging Face or imports matching offline folders. Document analysis runs locally. Scanned PDFs are unsupported. This unsigned beta requires manual review of every output.
+Windows 10/11 x64, WebView2 Runtime, .NET Framework 4.7.2+, 4 GB free. The 192.47 MB installer includes Python. Model setup downloads up to 1.31 GB from Hugging Face or imports matching offline folders. Document analysis runs locally. Scanned PDFs are unsupported. The installer is unsigned. Every output requires manual review.
 
-[راهنمای نصب و تأیید فایل · Setup and verification](https://github.com/aliahmadilegal-oss/PersianDeID/blob/v0.11.0-rc.5.1.2/docs/DESKTOP.md)
+[راهنمای نصب و تأیید فایل · Setup and verification](https://github.com/aliahmadilegal-oss/PersianDeID/blob/main/docs/DESKTOP.md)
 
 [Code signing policy](CODE_SIGNING.md) · RC5.1.2 is unsigned.
 

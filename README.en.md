@@ -2,6 +2,8 @@
 
 **Persian Legal Document De-identification Framework** · [فارسی](README.md) · [Download source](https://github.com/aliahmadilegal-oss/PersianDeID/archive/refs/heads/main.zip)
 
+[Cite RC5.1.2](https://doi.org/10.5281/zenodo.25525028) · [Project DOI for all versions](https://doi.org/10.5281/zenodo.25525027)
+
 **PersianDeID Studio AI Desktop · RC5.1.2 · Public beta**
 
 [Windows x64 installer, 192 MB](https://github.com/aliahmadilegal-oss/PersianDeID/releases/download/v0.11.0-rc.5.1.2/PersianDeID-AI-RC5.1.2-Desktop-x64.exe) · [Release](https://github.com/aliahmadilegal-oss/PersianDeID/releases/tag/v0.11.0-rc.5.1.2) · [Code signing policy](docs/CODE_SIGNING.md) · [Setup and checksum](docs/DESKTOP.md) · [Desktop build](installer/desktop/README.md)

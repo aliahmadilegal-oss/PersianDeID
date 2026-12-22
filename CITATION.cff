@@ -6,6 +6,7 @@ authors:
   - family-names: Ahmadi
     given-names: Ali
 version: "0.11.0-rc.5.1.2"
+doi: "10.5281/zenodo.25525028"
 date-released: "2026-12-21"
 commit: "4b0c48fd229a2ef03c9c5be3a85950142f681944"
 repository-code: "https://github.com/aliahmadilegal-oss/PersianDeID"

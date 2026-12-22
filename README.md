@@ -2,6 +2,8 @@
 
 **هویت‌زدایی اسناد حقوقی فارسی** · [English](README.en.md) · [راهنمای اجرا](docs/INSTALL.md) · [روش ارزیابی](docs/BENCHMARK.md) · [محدودیت‌ها](docs/LIMITATIONS.md)
 
+[استناد به نسخهٔ RC5.1.2](https://doi.org/10.5281/zenodo.25525028) · [شناسهٔ دائمی پروژه برای همهٔ نسخه‌ها](https://doi.org/10.5281/zenodo.25525027)
+
 **PersianDeID Studio AI Desktop · RC5.1.2 · بتای عمومی**
 
 [دانلود نصاب ویندوز x64، حدود ۱۹۲ مگابایت](https://github.com/aliahmadilegal-oss/PersianDeID/releases/download/v0.11.0-rc.5.1.2/PersianDeID-AI-RC5.1.2-Desktop-x64.exe) · [صفحهٔ انتشار](https://github.com/aliahmadilegal-oss/PersianDeID/releases/tag/v0.11.0-rc.5.1.2) · [راهنمای نصب و بررسی فایل](docs/DESKTOP.md) · [دریافت سورس](https://github.com/aliahmadilegal-oss/PersianDeID/archive/refs/heads/main.zip)

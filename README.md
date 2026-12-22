@@ -2,6 +2,8 @@
 
 **هویت‌زدایی اسناد حقوقی فارسی** · [English](README.en.md) · [راهنمای اجرا](docs/INSTALL.md) · [روش ارزیابی](docs/BENCHMARK.md) · [محدودیت‌ها](docs/LIMITATIONS.md)
 
+[وب‌سایت رسمی فارسی](https://aliahmadilegal-oss.github.io/PersianDeID/) · [راهنمای هویت‌زدایی اسناد حقوقی](https://aliahmadilegal-oss.github.io/PersianDeID/guide.html)
+
 [استناد به نسخهٔ RC5.1.2](https://doi.org/10.5281/zenodo.25525028) · [شناسهٔ دائمی پروژه برای همهٔ نسخه‌ها](https://doi.org/10.5281/zenodo.25525027)
 
 **PersianDeID Studio AI Desktop · نسخهٔ عمومی ویندوز x64**

@@ -2,6 +2,8 @@
 
 **Persian Legal Document De-identification Framework** · [فارسی](README.md) · [Download source](https://github.com/aliahmadilegal-oss/PersianDeID/archive/refs/heads/main.zip)
 
+[Official website (English)](https://aliahmadilegal-oss.github.io/PersianDeID/en.html) · [Persian guide](https://aliahmadilegal-oss.github.io/PersianDeID/guide.html)
+
 [Cite RC5.1.2](https://doi.org/10.5281/zenodo.25525028) · [Project DOI for all versions](https://doi.org/10.5281/zenodo.25525027)
 
 **PersianDeID Studio AI Desktop · Windows x64 public release**

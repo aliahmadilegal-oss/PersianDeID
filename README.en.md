@@ -4,7 +4,7 @@
 
 **PersianDeID Studio AI Desktop · RC5.1.2 · Public beta**
 
-[Windows x64 releases](https://github.com/aliahmadilegal-oss/PersianDeID/releases) · [Setup and checksum](docs/DESKTOP.md) · [Desktop build](installer/desktop/README.md)
+[Windows x64 installer, 192 MB](https://github.com/aliahmadilegal-oss/PersianDeID/releases/download/v0.11.0-rc.5.1.2/PersianDeID-AI-RC5.1.2-Desktop-x64.exe) · [Release](https://github.com/aliahmadilegal-oss/PersianDeID/releases/tag/v0.11.0-rc.5.1.2) · [Code signing policy](docs/CODE_SIGNING.md) · [Setup and checksum](docs/DESKTOP.md) · [Desktop build](installer/desktop/README.md)
 
 PersianDeID Studio helps a reviewer identify and mask sensitive spans in Persian legal documents. It reads DOCX, text-based PDF and UTF-8 TXT. Review individual suggestions and export a Word document or PDF. Document processing runs locally without an API key.
 

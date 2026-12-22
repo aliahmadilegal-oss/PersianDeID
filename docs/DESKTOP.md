@@ -1,6 +1,6 @@
 # PersianDeID Studio AI Desktop · Public Beta
 
-[یادداشت انتشار · Release notes](RELEASE-RC5.1.2.md) · [GitHub Releases](https://github.com/aliahmadilegal-oss/PersianDeID/releases) · [Source and build](../installer/desktop/README.md) · [Privacy](../PRIVACY.md) · [Limitations](LIMITATIONS.md)
+[یادداشت انتشار · Release notes](RELEASE-RC5.1.2.md) · [Download RC5.1.2](https://github.com/aliahmadilegal-oss/PersianDeID/releases/download/v0.11.0-rc.5.1.2/PersianDeID-AI-RC5.1.2-Desktop-x64.exe) · [Code signing policy](CODE_SIGNING.md) · [Source and build](../installer/desktop/README.md) · [Privacy](../PRIVACY.md) · [Limitations](LIMITATIONS.md)
 
 ## نصب و اولین اجرا
 

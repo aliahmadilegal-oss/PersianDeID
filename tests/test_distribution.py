@@ -20,7 +20,14 @@ REPO = Path(__file__).resolve().parents[1]
 class Distribution(unittest.TestCase):
     def test_version_and_assets(self):
         self.assertIn(f'version = "{__version__}"', (REPO / "pyproject.toml").read_text("utf8"))
-        self.assertIn(f'version: "{__version__}"', (REPO / "CITATION.cff").read_text("utf8"))
+        citation = (REPO / "CITATION.cff").read_text("utf8")
+        self.assertIn(__version__, citation)
+        version = next(line.split('"')[1] for line in citation.splitlines() if line.startswith("version: "))
+        self.assertIn(f'/releases/tag/v{version}"', citation)
+        engine, build = version.split("-rc.", 1)
+        self.assertEqual(__version__, engine + "rc" + build.split(".")[0])
+        checksums = (REPO / "installer/desktop/SHA256SUMS.txt").read_text("ascii")
+        self.assertIn(f"PersianDeID-AI-RC{build}-Desktop-x64.exe", checksums)
         self.assertIn("PersianDeID Studio", (ROOT / "studio.html").read_text("utf8"))
         self.assertTrue((ROOT / "assets/persiandeid.svg").is_file())
 

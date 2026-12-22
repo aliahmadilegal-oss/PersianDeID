@@ -15,6 +15,8 @@ Windows 10/11 x64, WebView2 Runtime, .NET Framework 4.7.2+, 4 GB free. The 192.4
 
 [راهنمای نصب و تأیید فایل · Setup and verification](https://github.com/aliahmadilegal-oss/PersianDeID/blob/v0.11.0-rc.5.1.2/docs/DESKTOP.md)
 
+[Code signing policy](CODE_SIGNING.md) · RC5.1.2 is unsigned.
+
 ### SHA-256
 
 ```text

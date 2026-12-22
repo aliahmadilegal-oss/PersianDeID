@@ -1,14 +1,26 @@
 cff-version: 1.2.0
-message: "Cite the exact source revision and, if applicable, the AI Desktop RC5.1.2 installer. The version field identifies the shared engine. No DOI has been issued for this build."
+message: "Cite the release used. This entry describes PersianDeID Studio AI Desktop RC5.1.2 with shared engine 0.11.0rc5."
 type: software
-title: "PersianDeID — Persian Legal Document De-identification Framework"
+title: "PersianDeID: A Local-First Framework for De-identification of Persian Legal Documents"
 authors:
   - family-names: Ahmadi
     given-names: Ali
-version: "0.11.0rc5"
+version: "0.11.0-rc.5.1.2"
+date-released: "2026-12-21"
+commit: "4b0c48fd229a2ef03c9c5be3a85950142f681944"
 repository-code: "https://github.com/aliahmadilegal-oss/PersianDeID"
+url: "https://github.com/aliahmadilegal-oss/PersianDeID/releases/tag/v0.11.0-rc.5.1.2"
 license: Apache-2.0
+abstract: >-
+  PersianDeID helps reviewers detect and mask identifiers in Persian legal
+  documents. It combines local rules, optional named entity recognition and
+  human review. Reviewers can inspect suggestions in text and tables and
+  export drafts in Word and PDF formats. The software does not guarantee
+  anonymity and does not perform optical character recognition.
 keywords:
+  - Persian legal documents
   - de-identification
-  - Persian
+  - named entity recognition
   - legal informatics
+  - privacy engineering
+  - Persian natural language processing

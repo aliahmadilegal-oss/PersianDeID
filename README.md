@@ -4,15 +4,17 @@
 
 **PersianDeID Studio AI Desktop · RC5.1.2 · بتای عمومی**
 
-[نسخه‌های ویندوز در GitHub Releases](https://github.com/aliahmadilegal-oss/PersianDeID/releases) · [راهنمای نصب و بررسی فایل](docs/DESKTOP.md) · [دریافت سورس](https://github.com/aliahmadilegal-oss/PersianDeID/archive/refs/heads/main.zip)
+[دانلود نصاب ویندوز x64، حدود ۱۹۲ مگابایت](https://github.com/aliahmadilegal-oss/PersianDeID/releases/download/v0.11.0-rc.5.1.2/PersianDeID-AI-RC5.1.2-Desktop-x64.exe) · [صفحهٔ انتشار](https://github.com/aliahmadilegal-oss/PersianDeID/releases/tag/v0.11.0-rc.5.1.2) · [راهنمای نصب و بررسی فایل](docs/DESKTOP.md) · [دریافت سورس](https://github.com/aliahmadilegal-oss/PersianDeID/archive/refs/heads/main.zip)
 
 PersianDeID Studio روی رایانهٔ شما مواردی مثل نام اشخاص، شمارهٔ تماس و شناسه‌های پرونده را برای بازبینی پیشنهاد می‌کند. می‌توانید هر پیشنهاد را جداگانه بپذیرید یا رد کنید، پیش‌نویس را اصلاح کنید و از آن Word و PDF بگیرید. نسخهٔ پایه به مدل یا کلید API نیاز ندارد.
 
 > خروجی همیشه به بررسی انسانی نیاز دارد. موفقیت در ذخیرهٔ فایل به معنی حذف تمام نشانه‌های هویت نیست. برای اولین اجرا فقط از نمونهٔ ساختگی استفاده کنید.
 
+نصاب این نسخه امضای دیجیتال ندارد. [سیاست امضای کد | Code signing policy](docs/CODE_SIGNING.md) · [استناد به همین نسخه](CITATION.cff)
+
 ## شروع با ویندوز
 
-۱. در ویندوز x64، فایل `PersianDeID-AI-RC5.1.2-Desktop-x64.exe` (حدود ۱۹۲ مگابایت) را پیش از اجرا با هش راهنما تطبیق دهید. این نسخه امضای دیجیتال ندارد و به WebView2 نیاز دارد. برای دریافت دو مدل محلی (حدود ۱٫۳۱ گیگابایت) **Yes** و برای معرفی پوشه‌های مدل **No** را انتخاب کنید. Python همراه نصاب است. حالت پیش‌فرض از قواعد و هر دو مدل استفاده می‌کند.
+۱. در ویندوز x64، فایل `PersianDeID-AI-RC5.1.2-Desktop-x64.exe` (حدود ۱۹۲ مگابایت) را پیش از اجرا با هش راهنما تطبیق دهید. برای اجرای برنامه به WebView2 نیاز دارید. برای دریافت دو مدل محلی (حدود ۱٫۳۱ گیگابایت) **Yes** و برای معرفی پوشه‌های مدل **No** را انتخاب کنید. Python همراه نصاب است. حالت پیش‌فرض از قواعد و هر دو مدل استفاده می‌کند.
 
 اگر نسخهٔ پایه را از [سورس](docs/INSTALL.md) اجرا می‌کنید، به Python نسخهٔ ۳٫۱۰ یا بالاتر و Edge یا Chrome نیاز دارید. فایل `PersianDeID.cmd` را از پوشهٔ استخراج‌شده باز کنید. در این حالت مدل لازم نیست.
 

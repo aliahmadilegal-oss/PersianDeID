@@ -1,3 +1,0 @@
-# Optional versions from prior CPU environment. Not verified for this checkout.
-torch==2.15.0+cpu
-transformers==4.57.6
